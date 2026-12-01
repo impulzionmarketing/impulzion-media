@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:300 700}
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2");font-weight:300 700;unicode-range:U+0100-024F}
+@font-face{font-family:"Serif";src:url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2");font-style:italic}
+:root{--k:#0a0a0a;--k2:#2b2b2b;--hl:#dedcd6;--grad:linear-gradient(155deg,#2b2b2b 0%,#0a0a0a 70%)}
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:url(paper.png);color:var(--k);font-family:Montserrat,sans-serif}
+.handle{position:absolute;left:84px;top:84px;font-family:Montserrat;font-weight:500;font-size:30px;letter-spacing:.01em}
+.next{position:absolute;right:84px;bottom:76px;font-family:"Space Grotesk";font-weight:700;font-size:46px;letter-spacing:-.06em}
+.h{font-family:"Space Grotesk";font-weight:700;text-transform:uppercase;letter-spacing:-.035em;line-height:.98}
+.sel{position:relative;display:inline-block;background:var(--hl);outline:2.5px solid var(--k);padding:0 12px;margin:0 -4px}
+.sel::before,.sel::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--k)}
+.sel::before{right:-11px;top:-11px}.sel::after{left:-11px;bottom:-11px}
+.ser{font-family:"Serif";font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;background:var(--k);color:#fff;padding:0 22px 4px;display:inline-block;transform:rotate(-2deg)}
+.cap{font-family:Montserrat;font-weight:500;font-size:44px;line-height:1.18;letter-spacing:-.01em}
+.small{font-family:Montserrat;font-size:30px;line-height:1.4;color:#3a3a38}
+.card{position:absolute;border-radius:34px;border:4px solid var(--k);background:var(--grad);color:#fff;box-shadow:0 30px 60px rgba(0,0,0,.18);overflow:hidden}
+.burst{position:absolute}
+.num{font-family:"Space Grotesk";font-weight:700;font-size:30px;letter-spacing:.14em;text-transform:uppercase}
+.tag{display:inline-block;font-family:"Space Grotesk";font-weight:600;font-size:26px;letter-spacing:.14em;text-transform:uppercase;border:2.5px solid var(--k);border-radius:100px;padding:10px 22px}
+/* UI bits inside cards */
+.bub{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.18);border-radius:26px;padding:22px 28px;font-size:32px;font-weight:500;margin-bottom:22px;max-width:520px}
+.bub.me{background:#fff;color:var(--k);margin-left:auto}
+.row{display:flex;align-items:center;gap:22px}
+.ic{width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.btnw{display:inline-flex;align-items:center;gap:18px;background:#fff;color:var(--k);border-radius:100px;padding:28px 46px;font-family:"Space Grotesk";font-weight:700;font-size:36px}
+.opt{display:flex;align-items:center;gap:22px;border:1.5px solid rgba(255,255,255,.2);border-radius:22px;padding:22px 26px;font-size:32px;font-weight:500;margin-top:18px}
+.opt .c{width:40px;height:40px;border-radius:50%;border:2.5px solid rgba(255,255,255,.55);flex:0 0 40px;display:grid;place-items:center}
+.opt.on{background:#fff;color:var(--k);border-color:#fff}.opt.on .c{background:var(--k);border-color:var(--k)}
+.stamp{position:absolute;font-family:"Space Grotesk";font-weight:700;text-transform:uppercase;font-size:34px;letter-spacing:.06em;border:4px solid;border-radius:14px;padding:10px 20px}
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="slide" id="s1">
+  <div class="handle">@impulzionmarketing</div>
+  <div class="h" style="position:absolute;left:84px;top:200px;font-size:96px;width:920px">¿Tus redes <span class="sel">sí venden</span> o solo se ven bonitas?</div>
+  <svg class="burst" style="left:250px;top:520px" width="580" height="580" viewBox="-100 -100 200 200"><polygon fill="#0a0a0a" points="BURST"/></svg>
+  <div class="card" style="left:380px;top:640px;width:320px;height:340px;transform:rotate(-6deg);padding:36px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;background:#fff;color:var(--k)">
+    <svg width="92" height="92" viewBox="0 0 24 24" fill="#0a0a0a"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 18.8 5 21 8.4 19.6 11.7 17.5 16.4 12 21 12 21z"/></svg>
+    <div style="font-family:'Space Grotesk';font-weight:700;font-size:64px;letter-spacing:-.03em">1,240</div>
+    <div style="font-size:26px;font-weight:600;color:#5c5c58;text-transform:uppercase;letter-spacing:.12em">likes</div>
+  </div>
+  <div class="h" style="position:absolute;left:84px;top:1110px;font-size:64px">Mide <span class="ser" style="font-size:96px">esto</span></div>
+  <div class="cap" style="position:absolute;left:84px;top:1222px;font-size:34px;color:#3a3a38">no solo los likes</div>
+  <div class="next">&gt;&gt;&gt;</div>
+</section>
+
+ITEMS
+
+<!-- 6 LIKES VS MENSAJES -->
+<section class="slide" id="s6">
+  <div class="cap" style="position:absolute;left:84px;top:110px;width:900px">al final del mes, compara <b style="font-weight:700">estas dos tarjetas</b></div>
+  <div class="card" style="left:110px;top:320px;width:560px;height:620px;transform:rotate(-7deg);background:#fff;color:var(--k);padding:56px">
+    <div class="num" style="color:#5c5c58">Reporte del mes</div>
+    <div style="font-family:'Space Grotesk';font-weight:700;font-size:130px;letter-spacing:-.05em;margin-top:20px">1,240</div>
+    <div style="font-size:40px;font-weight:600">likes</div>
+    <div class="stamp" style="left:56px;top:330px;color:#8a8984;border-color:#8a8984;transform:rotate(-4deg)">Se ve bonito</div>
+  </div>
+  <div class="card" style="left:440px;top:660px;width:540px;height:500px;transform:rotate(5deg);padding:56px">
+    <div class="num" style="color:rgba(255,255,255,.6)">Reporte del mes</div>
+    <div style="font-family:'Space Grotesk';font-weight:700;font-size:130px;letter-spacing:-.05em;margin-top:20px">18</div>
+    <div style="font-size:40px;font-weight:600">mensajes</div>
+    <div class="stamp" style="left:56px;bottom:56px;color:#fff;border-color:#fff;transform:rotate(-3deg)">Paga la renta</div>
+  </div>
+  <div class="small" style="position:absolute;left:84px;bottom:80px;font-size:24px;color:#8a8984">Números de ejemplo.</div>
+  <div class="next">&gt;&gt;&gt;</div>
+</section>
+
+<!-- 7 CTA -->
+<section class="slide" id="s7">
+  <div class="handle">@impulzionmarketing</div>
+  <div class="h" style="position:absolute;left:84px;top:210px;font-size:88px;width:930px">¿Quieres reportes que hablen de <span class="sel">ventas</span>, no de likes?</div>
+  <svg class="burst" style="left:300px;top:620px" width="480" height="480" viewBox="-100 -100 200 200"><polygon fill="#0a0a0a" points="BURST"/></svg>
+  <div style="position:absolute;left:0;right:0;top:812px;text-align:center;color:#fff;font-family:'Space Grotesk';font-weight:700;font-size:44px;line-height:1.05;text-transform:uppercase;letter-spacing:-.02em">Hablemos<br><span style="font-family:Serif;font-style:italic;text-transform:none;font-weight:400;font-size:64px">de tu caso</span></div>
+  <div style="position:absolute;left:84px;top:1150px"><span class="btnw" style="background:var(--k);color:#fff">Escríbenos por WhatsApp →</span></div>
+  <div class="cap" style="position:absolute;left:84px;top:1262px;font-size:32px">+52 878 153 8352 · guárdalo para tu próximo reporte</div>
+</section>
+</body></html>
